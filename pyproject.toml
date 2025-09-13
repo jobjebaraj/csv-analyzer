@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "csv-analyzer"
+version = "1.0.0"
+description = "A production-ready CSV data analysis tool"
+authors = [
+    {name = "AI-PRO Team", email = "team@ai-pro.com"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pandas>=1.5.0",
+    "click>=8.0.0",
+    "pydantic>=2.0.0",
+    "rich>=12.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "isort>=5.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=2.20.0",
+]
+docs = [
+    "mkdocs>=1.4.0",
+    "mkdocs-material>=8.0.0",
+]
+
+[project.scripts]
+csv-analyzer = "csv_analyzer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ai-pro/csv-analyzer"
+Repository = "https://github.com/ai-pro/csv-analyzer"
+Documentation = "https://ai-pro.github.io/csv-analyzer"
+Issues = "https://github.com/ai-pro/csv-analyzer/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/csv_analyzer"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=src/csv_analyzer --cov-report=html --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/csv_analyzer"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]

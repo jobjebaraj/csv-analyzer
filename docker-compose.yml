@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  csv-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: csv-analyzer:latest
+    container_name: csv-analyzer
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output:rw
+    environment:
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    user: csvanalyzer
+    restart: unless-stopped
+    networks:
+      - csv-analyzer-network
+    
+    # Example command - can be overridden
+    command: ["analyze", "/app/data/MOCK_DATA.csv", "--output", "/app/output/analysis.json"]
+
+  csv-analyzer-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: csv-analyzer:dev
+    container_name: csv-analyzer-dev
+    volumes:
+      - .:/app:rw
+      - ./data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    working_dir: /app
+    command: ["python", "-m", "pytest", "-v"]
+    networks:
+      - csv-analyzer-network
+
+networks:
+  csv-analyzer-network:
+    driver: bridge
+
+volumes:
+  csv-data:
+  csv-output:
